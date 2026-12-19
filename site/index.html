@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Below · 2D Arcade Fighting Game</title>
+<meta name="description" content="The Orb could bring back someone you lost. Who would you fight to reach it? Descend through the first look at a 2D fighting game.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="World Below">
+<meta property="og:title" content="World Below">
+<meta property="og:description" content="The Orb could bring back someone you lost. Who would you fight to reach it? Descend through the first look at a 2D fighting game.">
+<meta property="og:url" content="https://rafadz.github.io/World_below/site/">
+<meta property="og:image" content="https://rafadz.github.io/World_below/site/art/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The World Below title beside a hooded figure on glowing stairs before a vast golden Orb.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/ui/wb-emblem.png">
+<link rel="stylesheet" href="keeper.css?v=23cf3bba5e">
+<link rel="stylesheet" href="guide.css?v=5fff1c8e9f">
+<header class="tools">
+  <button id="motion" aria-pressed="false">Pause motion</button>
+  <button id="sound" aria-pressed="false">Sound off</button>
+  <a href="updates.html">Updates</a>
+  <button class="demo" disabled>Play demo <small>Coming soon</small></button>
+</header>
+<main>
+<section id="opening" tabindex="-1" aria-label="The Keeper">
+<canvas width="1859" height="846" aria-label="The hooded Keeper stands before a glowing golden Orb in a violet cavern."></canvas>
+<div class="intro">
+  <h1><img src="art/wordmark-gothic.webp" alt="World Below" width="1200" height="600"></h1>
+  <div class="divider">A 2D arcade fighting game</div>
+  <p>The Orb could bring back someone you lost.<em>Who would you fight<br>to reach it?</em></p>
+  <a class="enter" href="#city">Begin the descent</a>
+</div>
+</section>
+<div id="city" tabindex="-1">
+<section class="encounter" aria-labelledby="price">
+  <img class="street" src="art/forge-thorg.webp" alt="Sergeant Forge and his robotic patrol dog Felix face Thorg outside his workshop in the rain.">
+  <canvas class="rain" aria-hidden="true"></canvas>
+  <div class="story">
+    <div class="chapter">I &nbsp; · &nbsp; Forge &amp; Thorg</div>
+    <h2 id="price">The Price of Obedience</h2>
+    <p>Thorg gives broken bodies a second chance.<br>Forge has orders to stop him.</p>
+    <p class="question">Which of them is really free?</p>
+    <a class="back" href="#opening">↑ &nbsp; Return to the Keeper</a>
+    <a class="back onward" href="#temple">Continue the descent &nbsp; ↓</a>
+  </div>
+</section>
+</div>
+<div id="temple" tabindex="-1">
+<section class="encounter" aria-labelledby="tradition">
+  <img class="street" src="art/hui-temple.webp" alt="Hui, an elderly monk with a long white beard and prayer beads, holds a fighting stance in a moonlit mountain temple as wind and maple leaves swirl around him.">
+  <canvas class="wind" aria-hidden="true"></canvas>
+  <div class="story">
+    <div class="chapter">II &nbsp; · &nbsp; Hui — The Last Monk</div>
+    <h2 id="tradition">The Last Breath of Tradition</h2>
+    <p>His greatest student abandoned the temple for a body of steel. The world followed.</p>
+    <p class="question">How much must be destroyed to restore what was lost?</p>
+    <a class="back" href="#opening">↑ &nbsp; Return to the Keeper</a>
+    <a class="back onward" href="#lab">Continue the descent &nbsp; ↓</a>
+  </div>
+</section>
+</div>
+<div id="lab" tabindex="-1">
+<section class="encounter" aria-labelledby="defied">
+  <img class="street" src="art/jean-paul-lab.webp" alt="Jean Paul, a grey-haired man in a burgundy suit, studies Arghal, an ancient hunter frozen upright inside a glowing cryogenic pod in his laboratory.">
+  <canvas class="chill" aria-hidden="true"></canvas>
+  <div class="story">
+    <div class="chapter">III &nbsp; · &nbsp; Jean Paul &amp; Arghal</div>
+    <h2 id="defied">The Man Who Defied Time</h2>
+    <p>For three centuries, Jean Paul has cheated death. Now even his fortune cannot keep it away.</p>
+    <p class="question">Somewhere beneath the world lies his last chance.</p>
+    <a class="back" href="#opening">↑ &nbsp; Return to the Keeper</a>
+    <a class="back onward" href="#hunger">Continue the descent &nbsp; ↓</a>
+  </div>
+</section>
+</div>
+<div id="hunger" tabindex="-1">
+<section class="encounter" aria-labelledby="within">
+  <img class="street" src="art/hope-street.webp" alt="Hope, in sunglasses and a long leather coat, grips a wall in the rain and bares his fangs, cracked red veins spreading across his face as people walk past in the neon-lit street.">
+  <canvas class="blood" aria-hidden="true"></canvas>
+  <div class="story">
+    <div class="chapter">IV &nbsp; · &nbsp; Hope — The Experimental Asset</div>
+    <h2 id="within">The Hunger Within</h2>
+    <p>A thousand heartbeats surround him.<br>He can hear every single one.</p>
+    <p class="question">And he is getting hungry.</p>
+    <a class="back" href="#opening">↑ &nbsp; Return to the Keeper</a>
+    <a class="back onward" href="#below">Continue the descent &nbsp; ↓</a>
+  </div>
+</section>
+</div>
+<div id="below" tabindex="-1">
+<section class="encounter" aria-labelledby="awaits">
+  <img class="street" src="art/sanctuary.webp" alt="Glowing stone stairs climb through a violet cavern to a vast golden Orb held in a ring of carved stone.">
+  <canvas class="embers" aria-hidden="true"></canvas>
+  <canvas class="champion left" width="864" height="1108" aria-hidden="true"></canvas>
+  <canvas class="champion right" width="864" height="1108" aria-hidden="true"></canvas>
+  <div class="story">
+    <img class="emblem" src="assets/ui/wb-emblem.png" alt="" width="162" height="166">
+    <div class="chapter">The end of the descent</div>
+    <h2 id="awaits"><img src="art/wordmark-gothic.webp" alt="World Below" width="1200" height="600"></h2>
+    <p>They are all going down. Only one will reach the Orb.</p>
+    <div class="choices">
+      <button id="watch">▶ Watch gameplay · 0:16</button>
+      <button id="guide">Move list</button>
+    </div>
+    <ul class="roster" aria-label="The fighters so far">
+      <li style="--order:0"><button data-story="#city" data-fighter="forge" aria-label="Meet Forge" aria-haspopup="dialog"><span class="frame"><img src="assets/ui/select/forge.webp" alt="" loading="lazy"></span><b>Forge</b></button></li>
+      <li style="--order:1"><button data-story="#city" data-fighter="thorg" aria-label="Meet Thorg" aria-haspopup="dialog"><span class="frame"><img src="assets/ui/select/thorg.webp" alt="" loading="lazy"></span><b>Thorg</b></button></li>
+      <li style="--order:2"><button data-story="#temple" data-fighter="hui" aria-label="Meet Hui" aria-haspopup="dialog"><span class="frame"><img src="assets/ui/select/hui.webp" alt="" loading="lazy"></span><b>Hui</b></button></li>
+      <li style="--order:3"><button data-story="#lab" data-fighter="jean-paul" aria-label="Meet Jean Paul" aria-haspopup="dialog"><span class="frame"><img src="assets/ui/select/jean-paul.webp" alt="" loading="lazy"></span><b>Jean Paul</b></button></li>
+      <li style="--order:4"><button data-story="#lab" data-fighter="arghal" aria-label="Meet Arghal" aria-haspopup="dialog"><span class="frame"><img src="assets/ui/select/arghal.webp" alt="" loading="lazy"></span><b>Arghal</b></button></li>
+      <li style="--order:5"><button data-story="#hunger" data-fighter="hope" aria-label="Meet Hope" aria-haspopup="dialog"><span class="frame"><img src="assets/ui/select/hope.webp" alt="" loading="lazy"></span><b>Hope</b></button></li>
+    </ul>
+    <p class="question">Select a fighter to discover their story.</p>
+    <a class="back" href="#opening">↑ &nbsp; Return to the Keeper</a>
+    <a class="back onward" href="#atlas">Explore the atlas &nbsp; ↓</a>
+  </div>
+</section>
+</div>
+<nav class="chapters" aria-label="Chapters">
+  <a href="#opening" aria-label="The Keeper"><i></i><b></b><span>The Keeper</span></a>
+  <a href="#city" aria-label="Forge &amp; Thorg"><i></i><b>I</b><span>Forge &amp; Thorg</span></a>
+  <a href="#temple" aria-label="Hui"><i></i><b>II</b><span>Hui</span></a>
+  <a href="#lab" aria-label="Jean Paul &amp; Arghal"><i></i><b>III</b><span>Jean Paul &amp; Arghal</span></a>
+  <a href="#hunger" aria-label="Hope"><i></i><b>IV</b><span>Hope</span></a>
+  <a href="#below" aria-label="The Orb"><i></i><b></b><span>The Orb</span></a>
+  <a href="#atlas" aria-label="World atlas"><i></i><b>✦</b><span>World atlas</span></a>
+</nav>
+<canvas class="passage" width="960" height="540" aria-hidden="true"></canvas>
+<section id="atlas" tabindex="-1" aria-labelledby="world-title">
+  <div class="atlas-title">
+    <div class="chapter">Select an arena</div>
+    <h2 id="world-title">World atlas</h2>
+  </div>
+  <div class="map-frame">
+  <div class="map">
+    <svg width="0" height="0" aria-hidden="true">
+      <!-- Outline in the original 1536 × 1024 atlas coordinates. -->
+      <clipPath id="land" clipPathUnits="objectBoundingBox" transform="scale(.000651041667 .0009765625)">
+        <path d="M2 312L16 246 25 213 16 170 25 135 39 130 35 92 55 85 57 66 86 59 114 48 130 56 166 47 181 55 190 42 193 33 221 24 228 49 257 39 268 53 326 60 355 59 375 46 392 56 405 51 422 53 443 35 473 50 495 26 511 40 548 33 573 5 596 25 625 28 662 10 711 43 734 37 758 50 790 95 804 90 826 105 846 104 880 118 930 123 979 111 989 101 1051 104 1071 91 1124 99 1158 82 1191 93 1206 95 1208 106 1281 112 1291 132 1348 155 1353 169 1382 179Q1383 154 1400 154Q1417 154 1418 177L1430 181 1430 147 1444 142 1446 121 1448 142 1462 147 1459 186 1505 206 1504 224 1531 241 1524 330 1510 352 1508 382 1487 463 1475 480 1478 516 1461 573 1455 632 1436 665 1422 684 1407 725 1366 751 1354 777 1312 785 1281 821 1260 842 1212 855 1199 877 1154 903 1108 922 1070 922 1026 955 980 967 940 969 911 987 852 1000 832 1011 799 1016 728 1003 643 1018 603 996 556 977 490 969 442 969 431 941 391 918 368 890 327 871 278 844 259 824 218 810 207 799 170 794 158 759 129 733 113 710 96 701 88 650 72 635 67 617 39 597 27 532 21 505 33 476 18 423Z"/>
+      </clipPath>
+    </svg>
+    <img src="assets/ui/story-map/world-below.webp" width="1536" height="1024" alt="A cutaway of the city and underground chambers" loading="lazy">
+  </div>
+  </div>
+  <div class="legend"></div>
+  <div><a class="back" href="#below">↑ Fighters</a><a class="back onward" href="updates.html">Read the updates →</a></div>
+</section>
+</main>
+<canvas class="smoke" aria-hidden="true" hidden></canvas>
+<dialog id="arena" aria-labelledby="arena-name">
+  <form method="dialog"><button class="close" aria-label="Return to atlas">×</button></form>
+  <div class="view"><video muted playsinline loop aria-label="Arena preview"></video><button class="arena-motion"></button></div>
+  <div class="location">
+    <div class="pager">
+      <button aria-label="Previous arena">←</button>
+      <div aria-live="polite"><small></small><h3 id="arena-name"></h3></div>
+      <button aria-label="Next arena">→</button>
+    </div>
+    <p></p>
+    <button class="atlas-return">◇ &nbsp; Return to atlas</button>
+  </div>
+</dialog>
+<dialog id="profile" aria-labelledby="fighter-name">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <div class="profile-layout">
+    <div class="portrait"><img alt=""><div class="folio"></div></div>
+    <div class="identity">
+      <div class="chapter"></div>
+      <h2 id="fighter-name" aria-live="polite"></h2>
+      <div class="style"></div>
+      <p class="bio"></p>
+      <button class="specials"></button>
+      <a class="back">Discover their story →</a>
+      <div class="browse">
+        <button aria-label="Previous fighter">←</button>
+        <span></span>
+        <button aria-label="Next fighter">→</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="moves" aria-labelledby="move-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <header class="moves-head">
+    <div><div class="chapter">Playable prototype</div><h2 id="move-title">Move list</h2></div>
+    <div class="fighters" role="tablist" aria-label="Fighter">
+      <button role="tab" data-fighter="hope"><img src="art/move-hope.webp" alt="" width="400" height="436"><span>Hope</span></button>
+      <button role="tab" data-fighter="arghal"><img src="art/move-arghal.webp" alt="" width="400" height="436"><span>Arghal</span></button>
+    </div>
+  </header>
+  <div class="moves-bar">
+    <div class="kinds" role="tablist" aria-label="Move type"></div>
+    <div class="device" role="group" aria-label="Input device"></div>
+  </div>
+  <p class="moves-hint">Facing right. Reverse ← and → when facing left. Keys joined by + are pressed together.</p>
+  <div id="commands" role="tabpanel" aria-labelledby="move-title"></div>
+</dialog>
+<dialog id="reel" aria-labelledby="reel-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <header class="reel-head">
+    <small>Prototype gameplay · CPU vs CPU</small>
+    <h2 id="reel-title">Hope <i>vs</i> Mortis</h2>
+    <span>Rain-dark City</span>
+  </header>
+  <div class="screen">
+    <video src="media/gameplay.mp4" poster="media/gameplay.jpg" playsinline preload="none" aria-label="Hope versus Mortis in Rain-dark City"></video>
+    <button class="big-play" aria-label="Play">▶</button>
+  </div>
+  <div class="reel-bar">
+    <button class="toggle" aria-label="Play">▶</button>
+    <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+    <span class="time">0:00 / 0:16</span>
+  </div>
+</dialog>
+<script src="src/data/stages.js?v=92f6e69196"></script>
+<script src="src/data/story-map.js?v=11722c39b4"></script>
+<script src="src/data/moves.js?v=4603a5cf96"></script>
+<script src="src/data/fighters.js?v=c900b4b60c"></script>
+<script src="src/keyboard.js?v=cdc10cdb61"></script>
+<script src="src/data/controls.js?v=317b0890da"></script>
+<script src="keeper-effects.js?v=4d92a82900"></script>
+<script>
+const fog = keeperEffects.fogTexture();
+const ctx = document.querySelector('canvas').getContext('2d');
+const [hall,keeper] = ['sanctuary','keeper'].map(name => {
+  const img = new Image();
+  img.src = 'art/' + name + '.webp';
+  return img;
+});
+const motion = document.querySelector('#motion');
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const opening = document.querySelector('#opening');
+const copy = [...document.querySelector('.intro').children];
+let visible = true;
+let paused = reduced.matches, time = paused ? 6 : 0, last, frame;
+
+function paint() {
+  if (time < 6.2 || copy[3].style.opacity !== '1') {
+    keeperEffects.intro(time).forEach((opacity, i) => {
+      copy[i].style.opacity = opacity;
+      copy[i].style.visibility = opacity ? 'visible' : 'hidden';
+    });
+  }
+  keeperEffects.paintScene(ctx, hall, keeper, fog, time);
+}
+function tick(now) {
+  if (last !== undefined) time += Math.min(0.1,(now-last)/1000);
+  last = now;
+  paint();
+  frame = requestAnimationFrame(tick);
+}
+function refresh() {
+  cancelAnimationFrame(frame);
+  last = undefined;
+  motion.textContent = paused ? 'Play motion' : 'Pause motion';
+  motion.setAttribute('aria-pressed', String(paused));
+  if (visible) paint();
+  if (visible && !paused) frame = requestAnimationFrame(tick);
+}
+function changeMotion(stop) {
+  paused = stop;
+  if (paused && time < 6) time = 6;
+  refresh();
+  window.dispatchEvent(new Event('site-motion'));
+}
+motion.onclick = () => changeMotion(!paused);
+reduced.onchange = () => changeMotion(reduced.matches);
+paint();
+Promise.all([hall,keeper].map(img => img.decode())).then(refresh).catch(() => changeMotion(true));
+</script>
+<script src="art/selection-preview/roster.js?v=4e8d4022ad"></script>
+<script src="descent.js?v=1d38f1bea6"></script>
+<script src="site-ui.js?v=a936eafa6a"></script>
+<script src="atlas-smoke.js?v=46200283fd"></script>
+<script src="guide.js?v=807255bcdd"></script>
+</html>

@@ -1,0 +1,157 @@
+@font-face {
+  font-family:Chakra;
+  src:url("assets/ui/fonts/ChakraPetch-Bold.ttf") format("truetype");
+  font-weight:700;
+  font-display:swap;
+}
+* {box-sizing:border-box}
+html {background:#08050c;color:#fff0d8}
+body,h1,h2,p {margin:0}
+body {font-family:Barlow,"Segoe UI",Arial,sans-serif}
+section {position:relative;isolation:isolate;min-height:100svh;display:grid;align-items:center;overflow:hidden}
+#opening canvas,.street,.rain,.wind,.chill,.blood,.embers {z-index:-2;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rain {pointer-events:none;mask-image:linear-gradient(black 32%,transparent 76%)}
+.wind,.chill,.blood,.embers {pointer-events:none}
+canvas {object-position:55% center}
+#opening::before,.encounter::before {content:"";position:absolute;inset:0;z-index:-1}
+#opening::before {background:linear-gradient(90deg,#0b041481,transparent 65%),linear-gradient(0deg,#07040cbb,transparent 24%)}
+.intro {width:44%;margin-left:5%;text-align:center;padding:68px 0 84px}
+h1 {width:min(40vw,60svh);margin:auto;filter:drop-shadow(0 8px 14px #08000e)}
+h1 img {display:block;width:100%;height:auto}
+.divider {display:flex;justify-content:center;align-items:center;gap:14px;margin:clamp(16px,3svh,36px) auto;width:65%}
+.divider::before,.divider::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#f2b667)}
+.divider::after {transform:rotate(180deg)}
+.intro p,.story p {font-size:clamp(16px,min(1.45vw,2.7svh),26px);line-height:1.45;text-shadow:0 2px 6px #070112}
+.intro em {display:block;margin-top:.4em;color:#ffda93;font:700 clamp(26px,min(2.75vw,5svh),56px)/1.03 Chakra,sans-serif;text-transform:uppercase;letter-spacing:.015em}
+a,button {color:inherit;text-decoration:none;cursor:pointer}
+.enter,.chapter,.back,.tools button {font:700 13px/1.3 Chakra,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.enter {display:inline-flex;align-items:center;justify-content:center;gap:22px;margin-top:clamp(22px,4.5svh,55px);padding:18px 32px;background:linear-gradient(#ffe3a2,#e5a34e);color:#281306;outline:1px solid #c68946;outline-offset:4px;box-shadow:0 0 32px #e3903829}
+.enter::after {content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.enter:hover,.enter:focus-visible {background:#ffe6ab;box-shadow:0 0 25px #ffac5066}
+.encounter {align-items:end;text-align:center;background:#08050c}
+#city,#temple,#lab,#hunger,#below,#opening {outline:none}
+.street {object-position:center top}
+.encounter::before {background:linear-gradient(transparent 30%,#06051099 58%,#08050c 98%)}
+.story {padding:30svh 18px 6svh}
+.chapter,.back {color:#ffd296}
+h2 {font:700 clamp(30px,5vw,88px)/1.04 Chakra,sans-serif;text-transform:uppercase;margin:.22em 0}
+.story p {max-width:47ch;margin:auto;text-wrap:balance}
+.back {display:inline-block;margin-top:4svh;padding:12px;border-bottom:1px solid #ffd29688}
+.onward {margin-left:2em}
+.story .question {margin-top:.9em;color:#ffda93;font-style:italic}
+.back:hover {color:white}
+/* The fighters met so far, in bronze arches. Each tile opens a profile. */
+.roster {list-style:none;display:flex;justify-content:center;gap:clamp(8px,1.2vw,18px);margin:clamp(10px,2.2svh,24px) auto 0;padding:0}
+.roster button {display:flex;flex-direction:column;align-items:center;gap:8px;font:700 10px/1 Chakra,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e1c6a0;outline:none}
+.roster .frame {position:relative;display:block;width:clamp(54px,min(6vw,11svh),96px);aspect-ratio:4/5;overflow:hidden;border-radius:50% 50% 6px 6px/36% 36% 6px 6px;background:radial-gradient(circle at 50% 70%,#4a2140,#160a18 70%);border:1px solid #cca77488;box-shadow:inset 0 0 0 3px #08050c,inset 0 0 0 4px #ffc97833,0 6px 14px #000a;transition:transform .35s,box-shadow .35s,border-color .35s}
+.roster img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:brightness(.88) saturate(.88);transition:filter .35s}
+.roster b {transition:color .35s;text-shadow:0 1px 4px #000}
+.roster button:hover .frame,.roster button:focus-visible .frame {transform:translateY(-6px);border-color:#ffc978;box-shadow:inset 0 0 0 3px #08050c,inset 0 0 0 4px #ffc97866,0 0 22px #ff902155,0 10px 18px #000c}
+.roster button:hover img,.roster button:focus-visible img {filter:none}
+.roster button:hover b,.roster button:focus-visible b {color:#fff0d8}
+/* A fighter's select-screen animation stands at the side of the ending
+   while their tile is pointed at: Forge, Thorg and Hui on the left, Jean
+   Paul, Arghal and Hope on the right. Faded at the feet and tinted by the
+   scene's light so they sit in the sanctuary rather than on top of it. */
+.champion {position:absolute;z-index:-1;bottom:0;height:min(82svh,74vw);aspect-ratio:864/1108;pointer-events:none;opacity:0;transition:opacity .45s;-webkit-mask-image:linear-gradient(#000 64%,transparent 96%);mask-image:linear-gradient(#000 64%,transparent 96%)}
+.champion.left {left:max(3vw,60px)}
+.champion.right {right:max(3vw,24px)}
+.champion.shown {opacity:.8}
+.emblem {display:block;width:clamp(48px,min(5.5vw,9svh),92px);height:auto;margin:0 auto .8svh;filter:drop-shadow(0 0 18px #ff902155) drop-shadow(0 6px 10px #08000e)}
+/* Cutting straight back to the Keeper: a brief fade through black. */
+.veil {position:fixed;inset:0;z-index:20;background:#08050c;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.veil.shut {opacity:1}
+/* The end: the title over the Orb's sanctuary. */
+#below .street {object-position:68% center}
+#below h2 {width:min(26vw,30svh);margin:.1em auto .25em}
+#below .story {padding:4svh 18px 3svh}
+#below .back {margin-top:1.6svh}
+#below .story .question {margin-top:.6em}
+#below h2 img {display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px #08000e)}
+#below .encounter::before {background:linear-gradient(transparent 45%,#06051088 68%,#08050c 98%)}
+/* Chapter rail: a thread down the left edge with a node for each scene.
+   The current scene's node lights up; names show on hover or focus. */
+.chapters {position:fixed;z-index:5;left:clamp(10px,1.8vw,30px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.chapters::before {content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:linear-gradient(transparent,#ffd29670 18%,#ffd29670 82%,transparent)}
+.chapters a {position:relative;display:flex;align-items:center;gap:11px;padding:6px 0;font:700 11px/1 Chakra,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ead6b8b0;text-shadow:0 1px 3px #000,0 0 12px #000}
+.chapters i {flex:none;width:11px;height:11px;border:1px solid #ffd296a0;background:#120a12;transform:rotate(45deg) scale(.6);transition:transform .3s,background .3s,box-shadow .3s}
+.chapters b {min-width:2.2em}
+.chapters span {white-space:nowrap;color:#ffd296;opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s;pointer-events:none}
+.chapters a:hover,.chapters a:focus-visible {color:#fff0d8;outline:none}
+.chapters a:hover span,.chapters a:focus-visible span {opacity:1;transform:none}
+.chapters a:hover i,.chapters a:focus-visible i {transform:rotate(45deg) scale(.85)}
+.chapters a[aria-current] {color:#ffd296}
+.chapters a[aria-current] i {transform:rotate(45deg);background:#ffc978;box-shadow:0 0 12px #ff9021}
+/* Hope's face fills the upper middle, so his text runs wide and low. */
+#hunger .encounter::before {background:linear-gradient(transparent 52%,#06051099 72%,#08050c 99%)}
+#hunger .story {padding-bottom:3svh}
+#hunger h2 {font-size:clamp(30px,3.8vw,68px)}
+#hunger .story p {max-width:min(86ch,90vw)}
+#hunger .story .question {margin-top:.4em}
+#hunger .back {margin-top:2svh}
+@media(max-aspect-ratio:11/10) {
+  #opening canvas {height:68%;object-position:78% center}
+  #opening::before {background:linear-gradient(transparent 25%,#08050c99 42%,#08050c 66%)}
+  .intro {width:100%;margin:0;padding:40svh 12px 76px}
+  h1 {width:min(79vw,39svh)}
+  .divider {margin:2svh auto;width:54%}
+  .intro p {font-size:clamp(14px,4vw,22px);padding:0 8px;text-wrap:balance}
+  .intro em {font-size:min(7.2vw,3.8svh)}
+  .enter {margin-top:3svh;padding:15px 22px;font-size:11px}
+  .street,.rain,.wind,.chill,.blood,.embers {height:min(54svh,100vw);object-position:50% top}
+  .rain {mask-image:linear-gradient(black 55%,transparent)}
+  .onward {margin-left:0}
+  .encounter::before {background:linear-gradient(transparent min(24svh,44vw),#08050c min(54svh,100vw))}
+  .story {padding-top:min(42svh,80vw);align-self:center}
+  #below h2 {width:min(70vw,30svh)}
+  .champion {top:calc(min(54svh,100vw) - min(46svh,84vw));bottom:auto;height:min(46svh,84vw)}
+  .champion.left {left:0}
+  .champion.right {right:0}
+  #below .story {padding:min(42svh,80vw) 12px calc(6svh + 40px)}
+  .roster {gap:6px}
+  .roster .frame {width:min(13vw,62px)}
+  .roster button {font-size:8px;letter-spacing:.08em}
+  .chapters {top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;justify-content:center;gap:2px;padding:8px 6px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#08050cb0 55%)}
+  .chapters::before {left:20px;right:20px;top:auto;bottom:calc(22px + env(safe-area-inset-bottom));width:auto;height:1px;background:linear-gradient(90deg,transparent,#ffd29660 15%,#ffd29660 85%,transparent)}
+  .chapters a {flex-direction:column;gap:7px;padding:2px 8px}
+  .chapters a b {order:-1;min-width:0;min-height:1em}
+  .chapters span {display:none}
+  /* The chapter picture grows on tall phones, but always leaves about 330px
+     for the text and the chapter bar; guide.css centres the text between
+     the picture and the bar, so no large gap is left below it. */
+  .encounter {--picture:min(60svh,115vw,calc(100svh - 330px))}
+  .street,.rain,.wind,.chill,.blood {height:var(--picture)}
+  .encounter::before,#hunger .encounter::before {background:linear-gradient(transparent calc(var(--picture) * .46),#08050c var(--picture))}
+  #below .street {height:min(54svh,100vw)}
+}
+@media(max-height:570px) and (min-aspect-ratio:11/10) {
+  .intro {padding:15px 0 57px;width:50%;margin-left:2%}
+  h1 {width:44svh}
+  .divider {margin:10px auto}
+  .intro p {font-size:14px}
+  .intro em {font-size:5svh}
+  .enter {padding:11px 14px;margin-top:16px;font-size:10px}
+}
+.passage {display:none;position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference) {
+  .cinematic #opening {position:sticky;top:0}
+  .cinematic #opening canvas {transform-origin:73% 29%;transform:scale(var(--zoom))}
+  .cinematic .intro {opacity:var(--title)}
+  .cinematic .encounter {transform:translateY(var(--lift));opacity:var(--street)}
+  .cinematic .street {transform-origin:50% 25%;transform:scale(var(--distance))}
+  .cinematic .story {opacity:var(--story);transform:translateY(var(--rise))}
+  .cinematic .passage.active {display:block}
+  .cinematic #temple .encounter {-webkit-mask-image:var(--sweep-mask);mask-image:var(--sweep-mask)}
+  .cinematic #temple.away .encounter {visibility:hidden}
+  .cinematic #lab .encounter {-webkit-mask-image:var(--thaw-mask);mask-image:var(--thaw-mask)}
+  .cinematic #lab.away .encounter {visibility:hidden}
+  .cinematic #hunger .encounter {-webkit-mask-image:var(--bleed-mask);mask-image:var(--bleed-mask)}
+  .cinematic #hunger.away .encounter {visibility:hidden}
+  .cinematic #below .encounter {-webkit-mask-image:var(--rise-mask);mask-image:var(--rise-mask)}
+  .cinematic #below.away .encounter {visibility:hidden}
+  .cinematic #below .roster li {opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--order)*90ms)}
+  .cinematic #below.met .roster li {opacity:1;transform:none}
+}
+@media(max-aspect-ratio:11/10) {
+  .cinematic #opening canvas {transform-origin:50% 27%}
+}
